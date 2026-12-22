@@ -14,7 +14,7 @@ After adding a photo under `components/gallery`, run `npm run photos`; the build
 
 ## Mobile
 
-Every page has to work on a phone. Work still to do is in `docs/mobile.md`.
+Every page has to work on a phone. Work still to do is in issue #57.
 
 - New pages: write the phone layout first, then add wider layouts in `@media (width > 48rem)`. Existing files use the reverse, `@media (max-width: 48rem)`; follow the file you're in.
 - `48rem` is the only breakpoint.
