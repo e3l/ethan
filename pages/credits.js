@@ -74,7 +74,7 @@ export default function Credits() {
             </div>
             <div className={style.bg}>
                 <motion.div
-                    style={{ opacity: opacity }}>
+                    style={{ opacity, visibility: opacity > 0 ? 'visible' : 'hidden' }}>
                     <Image src={yourname}
                         alt="two pieces of a comet break apart as they fall through the night sky -- will they ever see each other again?" />
                     <div className={style.splashCredit}>

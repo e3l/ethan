@@ -30,10 +30,33 @@ function findTooWide() {
     })
 }
 
+// Runs in the page. Checks the tappable area rather than the element's box,
+// since globals.css makes the area bigger than the box.
+function findShortTapTargets() {
+  return [...document.querySelectorAll('a, button')]
+    .filter((el) => el.checkVisibility({ visibilityProperty: true }))
+    .filter((el) => {
+      el.scrollIntoView({ block: 'center', behavior: 'instant' })
+      const { left, top, width, height } = el.getBoundingClientRect()
+      return [-21, 21].some((offset) => {
+        const y = Math.max(top + height / 2 + offset, 1)
+        return !el.contains(document.elementFromPoint(left + width / 2, y))
+      })
+    })
+    .map((el) => el.textContent.trim() || el.ariaLabel)
+}
+
 for (const route of routes) {
   test(`${route} fits the screen`, async ({ page }) => {
     await page.goto(route)
     await page.evaluate(() => document.fonts.ready.then(() => {}))
     expect(await page.evaluate(findTooWide)).toEqual([])
+  })
+
+  test(`${route} has tall enough tap targets`, async ({ page, hasTouch }) => {
+    test.skip(!hasTouch, 'touch screens only')
+    await page.goto(route)
+    // Retries, since links move while the page is still loading.
+    await expect.poll(() => page.evaluate(findShortTapTargets)).toEqual([])
   })
 }

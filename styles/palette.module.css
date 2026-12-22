@@ -35,6 +35,7 @@
 /* The border keeps the black swatch visible against the black page. */
 .swatch {
     width: 7.5rem;
+    min-width: 0;
     aspect-ratio: 1;
     padding: 0.5rem;
 
@@ -52,6 +53,8 @@
     transition: transform 0.3s;
 }
 
-.swatch:hover {
-    transform: translateY(-4px);
+@media (hover: hover) {
+    .swatch:hover {
+        transform: translateY(-4px);
+    }
 }

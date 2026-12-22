@@ -115,8 +115,10 @@
     pointer-events: none;
 }
 
-.experience:hover::before {
-    opacity: 1;
+@media (hover: hover) {
+    .experience:hover::before {
+        opacity: 1;
+    }
 }
 
 /* Logos vary a lot in shape (MITRE's is wide text, Kurio's is tall), so each
