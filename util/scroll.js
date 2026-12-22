@@ -55,3 +55,27 @@ export function useScrollbarsFollow(ref) {
     return () => observer.disconnect()
   }, [ref])
 }
+
+// How close to the right edge, in px, the cursor has to be to grow the scrollbar.
+const NEAR_SCROLLBAR = 24
+
+// Adds `near-scrollbar` to the body while the cursor is close to the page's
+// scrollbar. A wider hover area in CSS would block the mouse wheel there.
+export function useScrollbarProximity() {
+  useEffect(() => {
+    const setNear = (near) => document.body.classList.toggle('near-scrollbar', near)
+    const onMove = (event) => {
+      setNear(event.pointerType === 'mouse' && event.clientX > window.innerWidth - NEAR_SCROLLBAR)
+    }
+    const onLeave = () => setNear(false)
+
+    const root = document.documentElement
+    window.addEventListener('pointermove', onMove)
+    root.addEventListener('pointerleave', onLeave)
+    return () => {
+      window.removeEventListener('pointermove', onMove)
+      root.removeEventListener('pointerleave', onLeave)
+      setNear(false)
+    }
+  }, [])
+}

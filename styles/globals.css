@@ -75,6 +75,17 @@ a:hover {
   width: 8px !important;
 }
 
+/* The page's scrollbar grows when the cursor gets close, and stays that way
+   while you drag it. */
+.deviant-scrollbars > .os-scrollbar-vertical {
+  transition: width 0.15s, opacity 0.3s, visibility 0.3s;
+}
+
+.deviant-scrollbars.near-scrollbar > .os-scrollbar-vertical,
+.deviant-scrollbars > .os-scrollbar-vertical:has(.active) {
+  width: 14px !important;
+}
+
 .os-scrollbar-horizontal {
   display: none;
 }

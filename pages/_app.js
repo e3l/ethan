@@ -14,6 +14,7 @@ import { OverlayScrollbarsComponent } from 'overlayscrollbars-react';
 import { useEffect } from 'react';
 
 import { bebas, roboto } from '../util/fonts';
+import { useScrollbarProximity } from '../util/scroll';
 
 const container = {
   hidden: {
@@ -31,6 +32,8 @@ function MyApp({ Component, pageProps, router }) {
   useEffect(() => {
     OverlayScrollbars(document.querySelectorAll('body'), { className: "os-theme-light deviant-scrollbars", overflowBehavior: { x: "hidden" } });
   }, []);
+
+  useScrollbarProximity();
 
   return (
     <div className={`parent ${bebas.variable} ${roboto.variable}`}>
