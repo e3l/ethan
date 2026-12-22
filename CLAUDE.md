@@ -14,11 +14,4 @@ After adding a photo under `components/gallery`, run `npm run photos`; the build
 
 ## Mobile
 
-Every page has to work on a phone. Work still to do is in issue #57.
-
-- New pages: write the phone layout first, then add wider layouts in `@media (width > 48rem)`. Existing files use the reverse, `@media (max-width: 48rem)`; follow the file you're in.
-- `48rem` is the only breakpoint.
-- Nothing may be wider than the screen at 320px. Too-wide content is cut off, not scrollable.
-- Use `%` instead of `100vw`, `svh` instead of `vh`, and never size text by screen height.
-- Tap targets are at least 44px tall. Don't rely on hover to show anything.
-- Scroll the page through `util/scroll.js`, not `window` or `document.body`.
+Every page has to fit a 320px-wide phone; anything wider gets cut off. Start new pages from the phone layout and widen at `48rem`, the only breakpoint. Use `svh` over `vh`, make tap targets at least 44px tall, and scroll the page through `util/scroll.js`.
