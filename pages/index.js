@@ -2,12 +2,12 @@ import Head from 'next/head'
 import Image from 'next/image'
 import Link from 'next/link'
 
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 import styles from '../styles/index.module.css'
 
 import Spacer from '../components/spacer.js'
-import { scrollPageBy, useScrollbarsFollow } from '../util/scroll.js'
+import { onPageScroll, scrollPageBy, useScrollbarsFollow } from '../util/scroll.js'
 import useShortLastRow from '../util/useShortLastRow.js'
 
 import headshot from '../components/gallery/headshot-home.jpg'
@@ -34,7 +34,7 @@ function Photo({ photo }) {
 
 // Opening scrolls the era to the top; closing scrolls back if its top is
 // off screen. The animation itself is CSS on the `open` class.
-function Era({ slug, name, photos }) {
+function Era({ name, photos }) {
   const [open, setOpen] = useState(false)
   const section = useRef(null)
   const frame = useRef(null)
@@ -54,11 +54,16 @@ function Era({ slug, name, photos }) {
     setOpen((was) => !was)
   }
 
+  // A click anywhere opens the era, but only its buttons close it.
+  const onClick = (event) => {
+    if (!open || event.target.closest('button')) toggle()
+  }
+
   return (
     <section ref={section} className={`${styles.era} ${open ? styles.open : ''}`}>
-      <div ref={frame} className={styles.photos}>
+      <div ref={frame} className={styles.photos} onClick={onClick}>
         <h2 className={styles.eraName}>
-          <Link href={`/portfolio#${slug}`}>{name}</Link>
+          <button type="button" className={styles.eraNameButton} aria-expanded={open}>{name}</button>
         </h2>
 
         <div className={styles.row}>
@@ -77,11 +82,7 @@ function Era({ slug, name, photos }) {
 
         {rest.length > 0 && (
           <div className={styles.footer}>
-            <button
-              type="button"
-              className={styles.toggle}
-              aria-expanded={open}
-              onClick={toggle}>
+            <button type="button" className={styles.toggle} aria-expanded={open}>
               {open ? 'show less ↑' : `all ${photos.length} photos ↓`}
             </button>
           </div>
@@ -91,8 +92,24 @@ function Era({ slug, name, photos }) {
   )
 }
 
+// The first scroll down speeds through the motto and gallery fades.
+function useSkipIntro() {
+  useEffect(() => {
+    const stopListening = onPageScroll((top) => {
+      if (top <= 0) return
+      stopListening()
+      document.getAnimations()
+        // Not CSS transitions, which open the sections.
+        .filter((animation) => animation instanceof CSSAnimation)
+        .forEach((animation) => { animation.playbackRate = 8 })
+    })
+    return stopListening
+  }, [])
+}
+
 export default function Home() {
   const gallery = useRef(null)
+  useSkipIntro()
   useScrollbarsFollow(gallery)
 
   return (
@@ -143,7 +160,7 @@ export default function Home() {
 
       <div ref={gallery} className={styles.gallery}>
         {eras.map(({ slug, name }) => (
-          <Era key={slug} slug={slug} name={name} photos={lifePhotos[slug]} />
+          <Era key={slug} name={name} photos={lifePhotos[slug]} />
         ))}
       </div>
     </div>
