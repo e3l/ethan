@@ -19,12 +19,14 @@ const eras = experiences.filter(({ slug }) => lifePhotos[slug])
 // Photos shown before an era is expanded.
 const PREVIEW = 4
 
-function Photo({ photo }) {
+function Photo({ image, alt }) {
+  // Use title on the div rather than the image so that screen readers don't
+  // repeat the title and alt text.
   return (
-    <div className={styles.photo} style={{ '--ratio': photo.width / photo.height }}>
+    <div className={styles.photo} style={{ '--ratio': image.width / image.height }} title={alt}>
       <Image
-        src={photo}
-        alt=""
+        src={image}
+        alt={alt}
         fill
         sizes="(max-width: 48rem) 50vw, 25vw"
         placeholder="blur" />
@@ -67,14 +69,14 @@ function Era({ name, photos }) {
         </h2>
 
         <div className={styles.row}>
-          {preview.map((photo) => <Photo key={photo.src} photo={photo} />)}
+          {preview.map((photo) => <Photo key={photo.image.src} {...photo} />)}
         </div>
 
         {rest.length > 0 && (
           <div className={styles.more} {...(!open && { inert: '' })}>
             <div className={styles.clip}>
               <div ref={rows} className={styles.rows}>
-                {rest.map((photo) => <Photo key={photo.src} photo={photo} />)}
+                {rest.map((photo) => <Photo key={photo.image.src} {...photo} />)}
               </div>
             </div>
           </div>
