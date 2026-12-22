@@ -257,8 +257,7 @@
 /* While closed, the button fills the strip under the photos. */
 .toggle {
   flex-grow: 1;
-  margin-bottom: -0.75rem;
-  padding: 0.75rem 0 0.75rem 1rem;
+  padding: 0.75rem 0 0 1rem;
   text-align: right;
 
   font: inherit;

@@ -91,14 +91,19 @@ function Era({ name, photos }) {
   )
 }
 
-// Scrolling down speeds through the motto and gallery fades.
+// The first scroll down speeds through the motto and gallery fades.
 function useSkipIntro() {
-  useEffect(() => onPageScroll((top) => {
-    if (top === 0) return
-    document.getAnimations()
-      .filter((animation) => animation instanceof CSSAnimation)
-      .forEach((animation) => { animation.playbackRate = 8 })
-  }), [])
+  useEffect(() => {
+    const stop = onPageScroll((top) => {
+      if (top <= 0) return
+      stop()
+      document.getAnimations()
+        // Not CSS transitions, which open the sections.
+        .filter((animation) => animation instanceof CSSAnimation)
+        .forEach((animation) => { animation.playbackRate = 8 })
+    })
+    return stop
+  }, [])
 }
 
 export default function Home() {
