@@ -63,7 +63,10 @@ export default function Portfolio() {
                         placeholder="blur" />
                 </div>
                 <div>
-                    <h1 className={styles.headline}>BS CS @ Georgia Tech, &apos;26</h1>
+                    <h1 className={styles.headline}>
+                        MS AA @ Stanford, &apos;28<br />
+                        BS CS @ Georgia Tech, &apos;26
+                    </h1>
                     <p>I love working on robots, but have experience throughout the modern tech stack. </p>
                     <p>I learn quickly and ask good questions that dig at &apos;why&apos;.</p>
                     <p>I&apos;ve architected tons of software solutions, led many teams, and prototyped many robots.</p>

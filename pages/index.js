@@ -118,7 +118,7 @@ export default function Home() {
     <div className={styles.container}>
       <Head>
         <title>Ethan Liang</title>
-        <meta name="description" content="Ethan Liang: BS CS @ Georgia Tech '26, building robots." />
+        <meta name="description" content="Ethan Liang: MS AA @ Stanford '28, BS CS @ Georgia Tech '26, building robots." />
         <link rel="icon" href="/favicon.ico" />
       </Head>
 
@@ -129,7 +129,10 @@ export default function Home() {
 
         <div className={styles.copy}>
           <h1 className={styles.name}>Hi, I&apos;m Ethan!</h1>
-          <p className={styles.tagline}>BS CS @ Georgia Tech &apos;26</p>
+          <p className={styles.tagline}>
+            MS AA @ Stanford &apos;28<br />
+            BS CS @ Georgia Tech &apos;26
+          </p>
 
           <div className={styles.blurb}>
             <p>
