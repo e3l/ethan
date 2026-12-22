@@ -18,20 +18,22 @@ import { useEffect, useRef } from 'react';
 import { bebas, roboto } from '../util/fonts';
 import { usePageScrollbar } from '../util/scroll';
 
-const container = {
-  hidden: {
-    opacity: 0
-  },
-  show: {
-    opacity: 1
-  },
-  exit: {
-    opacity: 0
-  }
-}
-
 function MyApp({ Component, pageProps, router }) {
   const menu = useRef(null);
+
+  const container = {
+    hidden: {
+      opacity: 0
+    },
+    show: {
+      opacity: 1
+    },
+    // The open menu covers the old page, so there is no fade to wait for.
+    exit: () => ({
+      opacity: 0,
+      transition: { duration: menu.current.open ? 0 : 0.3 }
+    })
+  };
 
   useEffect(() => {
     OverlayScrollbars(document.querySelectorAll('body'), { className: "os-theme-light deviant-scrollbars", overflowBehavior: { x: "hidden" }, scrollbars: { clickScrolling: true } });
