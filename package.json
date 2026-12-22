@@ -8,8 +8,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "photos": "node scripts/photos.mjs",
-    "check:mobile": "node scripts/check-mobile.mjs"
+    "test": "playwright test",
+    "photos": "node scripts/photos.mjs"
   },
   "engines": {
     "node": ">=20.9.0"
@@ -25,9 +25,9 @@
     "react-dom": "18.2.0"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.2.12",
-    "puppeteer-core": "^24.43.1",
     "sharp": "^0.35.5"
   }
 }
