@@ -19,12 +19,12 @@ const eras = experiences.filter(({ slug }) => lifePhotos[slug])
 // Photos shown before an era is expanded.
 const PREVIEW = 4
 
-function Photo({ src, alt }) {
+function Photo({ image, alt }) {
   // The tooltip isn't on the image, where screen readers could read it twice.
   return (
-    <div className={styles.photo} style={{ '--ratio': src.width / src.height }} title={alt}>
+    <div className={styles.photo} style={{ '--ratio': image.width / image.height }} title={alt}>
       <Image
-        src={src}
+        src={image}
         alt={alt}
         fill
         sizes="(max-width: 48rem) 50vw, 25vw"
@@ -68,14 +68,14 @@ function Era({ name, photos }) {
         </h2>
 
         <div className={styles.row}>
-          {preview.map((photo) => <Photo key={photo.src.src} {...photo} />)}
+          {preview.map((photo) => <Photo key={photo.image.src} {...photo} />)}
         </div>
 
         {rest.length > 0 && (
           <div className={styles.more} {...(!open && { inert: '' })}>
             <div className={styles.clip}>
               <div ref={rows} className={styles.rows}>
-                {rest.map((photo) => <Photo key={photo.src.src} {...photo} />)}
+                {rest.map((photo) => <Photo key={photo.image.src} {...photo} />)}
               </div>
             </div>
           </div>
