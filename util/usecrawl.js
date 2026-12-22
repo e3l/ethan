@@ -167,8 +167,8 @@ export default function useCrawl() {
         window.addEventListener('touchstart', onTouch, { signal, passive: true });
         window.addEventListener('touchend', onTouch, { signal });
         window.addEventListener('touchcancel', onTouch, { signal });
-        // Capture, because OverlayScrollbars stops presses on the scrollbar from
-        // bubbling up to the window.
+        // The scrollbar library hides clicks on the scrollbar from normal
+        // listeners. `capture` lets these two run before it does.
         window.addEventListener('mousedown', onMouseDown, { signal, capture: true });
         window.addEventListener('mouseup', onMouseUp, { signal, capture: true });
         window.addEventListener('contextmenu', onContextMenu, { signal });
