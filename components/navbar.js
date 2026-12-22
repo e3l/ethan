@@ -4,18 +4,11 @@ import Menu from './menu'
 
 import style from './navbar.module.css'
 
-function NavLink(props) {
-    return (
-        <div className={props.className}>
-            <Link href={props.href}>{props.children}</Link>
-        </div>
-    )
-}
-
 export default function Navbar({ menu }) {
     const openMenu = () => {
         menu.current.showModal()
-        // Otherwise Safari outlines the close button right away.
+        // showModal() focuses the close button, and Safari draws a focus ring
+        // around it even after a tap. Focus the menu itself instead.
         menu.current.focus()
     }
 
@@ -24,18 +17,20 @@ export default function Navbar({ menu }) {
             <div className={style.navbar}>
                 <Link href='/' className={style.home}>ETHAN LIANG</Link>
                 <div className={style.links}>
-                    <NavLink href='/' className={style.wideOnly}>[under construction]</NavLink>
-                    <NavLink href='/portfolio'>Portfolio</NavLink>
-                    <NavLink href='/credits' className={style.wideOnly}>Credits</NavLink>
+                    <div className="wide-only"><Link href='/'>[under construction]</Link></div>
+                    <div><Link href='/portfolio'>Portfolio</Link></div>
+                    <div>
+                        <Link href='/credits' className="wide-only">Credits</Link>
+                        <button
+                            type="button"
+                            className={`${style.menuButton} phone-only`}
+                            aria-label="Open menu"
+                            aria-haspopup="dialog"
+                            onClick={openMenu}>
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18" /></svg>
+                        </button>
+                    </div>
                 </div>
-                <button
-                    type="button"
-                    className={style.menuButton}
-                    aria-label="Open menu"
-                    aria-haspopup="dialog"
-                    onClick={openMenu}>
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18" /></svg>
-                </button>
             </div>
             <Menu ref={menu} />
         </div>

@@ -20,26 +20,20 @@
     outline: none;
     overflow-y: auto;
     overscroll-behavior: contain;
-
-    /* `display` and `overlay` keep the menu on screen while it fades out. */
-    opacity: 0;
-    transition: opacity 0.3s, display 0.3s allow-discrete, overlay 0.3s allow-discrete;
 }
 
 .menu[open] {
     display: flex;
-    opacity: 1;
+    animation: fade-in 0.3s;
 }
 
-@starting-style {
-    .menu[open] {
-        opacity: 0;
-    }
+@keyframes fade-in {
+    from { opacity: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .menu {
-        transition: none;
+    .menu[open] {
+        animation: none;
     }
 }
 
