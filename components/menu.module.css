@@ -38,7 +38,7 @@
     z-index: -1;
 
     object-fit: cover;
-    object-position: 45% 50%;
+    object-position: 45% 36%;
 
     filter: brightness(0.6);
 }
@@ -77,8 +77,8 @@
     padding-top: calc(var(--navbarheight) + 1rem);
 
     font-family: var(--headlines);
-    /* Shrinks so the menu fits a phone on its side. */
-    font-size: min(5.5rem, 18svh);
+    /* Shrinks on narrow phones and phones on their side. */
+    font-size: min(5.5rem, 22vw, 18svh);
     line-height: 1.05;
 }
 
