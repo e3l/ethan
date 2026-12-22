@@ -87,7 +87,8 @@ a:hover {
   transition-delay: 0s;
 }
 
-/* Invisible, so you can press anywhere within 24px of the edge. */
+/* Invisible, so you can press anywhere within 24px of the edge: a 2px gap,
+   the 10px bar, and 12px beside it. Matches NEAR_SCROLLBAR in util/scroll.js. */
 .deviant-scrollbars.near-scrollbar > .os-scrollbar-vertical .os-scrollbar-track::before,
 .deviant-scrollbars.near-scrollbar > .os-scrollbar-vertical .os-scrollbar-handle::before {
   content: '';
