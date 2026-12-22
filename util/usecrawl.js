@@ -4,12 +4,6 @@ import { useIsPresent } from 'framer-motion';
 
 const PIXELS_PER_SECOND = 150;
 
-// Keys that scroll the page. Space isn't included because pressing Space on
-// the play button should play the credits, not pause them.
-const SCROLL_KEYS = new Set([
-    'ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End',
-]);
-
 // Clicking one of these already does something, so it shouldn't also play or
 // pause the credits.
 const OWN_CLICKS = 'a, button, input, textarea, select, label, .os-scrollbar';
@@ -50,11 +44,13 @@ function hasSelection() {
 // Scrolls the page by itself, so the credits roll like at the end of a movie.
 //
 // The credits move when both of these are true:
-// - They're playing. Clicking the page plays or pauses them, and scrolling
-//   yourself pauses them. Until you do either, they play unless your system
-//   asks for reduced motion.
-// - Nothing is holding them. Holding a mouse button down or having text
-//   selected stops them, but only until you let go or clear the selection.
+// - They're playing. Clicking the page plays or pauses them. Until you do,
+//   they play unless your system asks for reduced motion. Scrolling yourself
+//   is like skipping ahead or back in a video: it moves the credits but
+//   doesn't pause them.
+// - Nothing is holding them. Holding a mouse button down, touching the
+//   screen, or having text selected stops them, but only until you let go or
+//   clear the selection.
 //
 // Returns `showPlay`, whether to show the play button, and `play()`, which
 // starts the credits and clears any selected text. The button shows while the
@@ -92,8 +88,8 @@ export default function useCrawl() {
         const getScroller = () => (scroller ??= OverlayScrollbars(document.body));
         const scrollY = () => getScroller()?.scroll().position.y;
 
-        const holds = { mouse: false, selection: false };
-        const held = () => holds.mouse || holds.selection;
+        const holds = { mouse: false, touch: false, selection: false };
+        const held = () => holds.mouse || holds.touch || holds.selection;
 
         // The most recent mouse press, used to decide what the click after it
         // means.
@@ -133,10 +129,6 @@ export default function useCrawl() {
             }
         }
 
-        function pause() {
-            setChoice(false);
-        }
-
         // Most clicks on the page play or pause the credits. These don't:
         function isPlayPauseClick(event) {
             // Right or middle clicks, and the second click of a double-click.
@@ -163,11 +155,9 @@ export default function useCrawl() {
         function onMouseUp() {
             holds.mouse = false;
             if (press === null) return;
-            // Dragging the scrollbar doesn't fire any of the scroll events we
-            // listen for, so check whether the page moved while the mouse was
-            // down.
+            // If the page moved while the mouse was down, you were dragging
+            // the scrollbar, and letting go shouldn't play or pause.
             press.scrolled = scrollY() !== press.startY;
-            if (press.scrolled) pause();
         }
         function onContextMenu() {
             // On macOS and Linux the menu opens as soon as you press, and the
@@ -179,8 +169,10 @@ export default function useCrawl() {
         function onClick(event) {
             if (isPlayPauseClick(event)) setChoice(!playingRef.current);
         }
-        function onKeyDown(event) {
-            if (SCROLL_KEYS.has(event.key)) pause();
+        // A finger on the screen holds the credits so they don't fight you
+        // while you drag the page.
+        function onTouch(event) {
+            holds.touch = event.touches.length > 0;
         }
         function onSelectionChange() {
             holds.selection = hasSelection();
@@ -194,9 +186,9 @@ export default function useCrawl() {
         // removes them when you leave the page.
         const listeners = new AbortController();
         const { signal } = listeners;
-        window.addEventListener('wheel', pause, { signal });
-        window.addEventListener('touchmove', pause, { signal });
-        window.addEventListener('keydown', onKeyDown, { signal });
+        window.addEventListener('touchstart', onTouch, { signal, passive: true });
+        window.addEventListener('touchend', onTouch, { signal });
+        window.addEventListener('touchcancel', onTouch, { signal });
         window.addEventListener('mousedown', onMouseDown, { signal });
         window.addEventListener('mouseup', onMouseUp, { signal });
         window.addEventListener('contextmenu', onContextMenu, { signal });
