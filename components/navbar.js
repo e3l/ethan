@@ -1,7 +1,5 @@
 import Link from 'next/link'
 
-import { useRef } from 'react'
-
 import Menu from './menu'
 
 import style from './navbar.module.css'
@@ -14,9 +12,7 @@ function NavLink(props) {
     )
 }
 
-export default function Navbar() {
-    const menu = useRef(null)
-
+export default function Navbar({ menu }) {
     const openMenu = () => {
         menu.current.showModal()
         // Otherwise Safari outlines the close button right away.

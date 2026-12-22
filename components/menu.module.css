@@ -1,4 +1,7 @@
 .menu {
+    position: fixed;
+    inset: 0;
+
     width: 100%;
     max-width: none;
     height: 100%;
@@ -17,20 +20,26 @@
     outline: none;
     overflow-y: auto;
     overscroll-behavior: contain;
+
+    /* `display` and `overlay` keep the menu on screen while it fades out. */
+    opacity: 0;
+    transition: opacity 0.3s, display 0.3s allow-discrete, overlay 0.3s allow-discrete;
 }
 
 .menu[open] {
     display: flex;
-    animation: fade-in 0.2s ease-out;
+    opacity: 1;
 }
 
-@keyframes fade-in {
-    from { opacity: 0; }
+@starting-style {
+    .menu[open] {
+        opacity: 0;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .menu[open] {
-        animation: none;
+    .menu {
+        transition: none;
     }
 }
 

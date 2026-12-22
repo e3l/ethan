@@ -13,7 +13,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 
 import OverlayScrollbars from 'overlayscrollbars';
 import { OverlayScrollbarsComponent } from 'overlayscrollbars-react';
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 
 import { bebas, roboto } from '../util/fonts';
 import { usePageScrollbar } from '../util/scroll';
@@ -31,6 +31,8 @@ const container = {
 }
 
 function MyApp({ Component, pageProps, router }) {
+  const menu = useRef(null);
+
   useEffect(() => {
     OverlayScrollbars(document.querySelectorAll('body'), { className: "os-theme-light deviant-scrollbars", overflowBehavior: { x: "hidden" }, scrollbars: { clickScrolling: true } });
   }, []);
@@ -43,7 +45,7 @@ function MyApp({ Component, pageProps, router }) {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>
 
-      <Navbar />
+      <Navbar menu={menu} />
 
       <OverlayScrollbarsComponent
         options={{ overflowBehavior: { x: "hidden" } }}>
@@ -51,6 +53,7 @@ function MyApp({ Component, pageProps, router }) {
           onExitComplete={() => {
             if (typeof window !== 'undefined') {
               OverlayScrollbars(document.querySelector("body")).scroll({ y: 0 });
+              menu.current.close();
             }
           }}>
           <motion.div

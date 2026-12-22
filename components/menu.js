@@ -2,7 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useRouter } from 'next/router'
 
-import { forwardRef, useEffect } from 'react'
+import { forwardRef } from 'react'
 
 import photo from './gallery/rapyuta/h.jpg'
 
@@ -16,15 +16,12 @@ const PAGES = [
 
 // The full-screen menu on phones. Open it with `showModal()` on the ref.
 const Menu = forwardRef(function Menu(props, ref) {
-    const router = useRouter()
+    const { pathname } = useRouter()
     const close = () => ref.current.close()
 
-    // Links close the menu themselves; this covers the back button.
-    useEffect(() => {
-        const onRouteChange = () => ref.current?.close()
-        router.events.on('routeChangeStart', onRouteChange)
-        return () => router.events.off('routeChangeStart', onRouteChange)
-    }, [router.events, ref])
+    // pages/_app.js closes the menu once the old page has faded out. A link to
+    // the current page doesn't change pages, so it closes the menu itself.
+    const linkTo = (href) => ({ href, onClick: pathname === href ? close : undefined })
 
     return (
         <dialog ref={ref} tabIndex={-1} className={style.menu} aria-label="Menu">
@@ -36,15 +33,15 @@ const Menu = forwardRef(function Menu(props, ref) {
 
             <nav className={style.pages}>
                 {PAGES.map(({ href, name }) => (
-                    <Link key={href} href={href} onClick={close}
-                        aria-current={router.pathname === href ? 'page' : undefined}>
+                    <Link key={href} {...linkTo(href)}
+                        aria-current={pathname === href ? 'page' : undefined}>
                         {name}
                     </Link>
                 ))}
             </nav>
 
             <div className={style.more}>
-                <Link href="/palette" onClick={close}>about this site</Link>
+                <Link {...linkTo('/palette')}>about this site</Link>
                 <a href="https://github.com/e3l" target="_blank" rel="noopener noreferrer">github ↗</a>
                 <a href="https://www.linkedin.com/in/e3l/" target="_blank" rel="noopener noreferrer">linkedin ↗</a>
             </div>
