@@ -58,7 +58,9 @@ export default function Portfolio() {
                     <Image
                         src={headshot}
                         alt="headshot of ethan"
-                        sizes="(max-width: 872px) 192px, (max-width: 1455px) 22vw, 320px" />
+                        sizes="(max-width: 872px) 192px, (max-width: 1455px) 22vw, 320px"
+                        priority
+                        placeholder="blur" />
                 </div>
                 <div>
                     <h1 className={styles.headline}>BS CS @ Georgia Tech, &apos;26</h1>
