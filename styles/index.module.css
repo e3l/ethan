@@ -103,8 +103,8 @@
   padding: 2rem 0;
   border-bottom: 1px solid var(--borders);
 
-  /* Clears the fixed navbar when scrolled to. */
-  scroll-margin-top: calc(var(--navbarheight) + 1rem);
+  /* Lands just under the fixed navbar when scrolled to. */
+  scroll-margin-top: var(--navbarheight);
 }
 
 /* The footer already has a top border. */
@@ -121,12 +121,14 @@
   position: relative;
   min-width: 0;
 
+  cursor: pointer;
   transition: padding-top var(--ease);
 }
 
 /* Photos slide down to clear the name. */
 .open .photos {
   padding-top: calc(var(--title) + 0.75rem);
+  cursor: auto;
 }
 
 .eraName {
@@ -155,8 +157,19 @@
   text-shadow: 3px 3px rgb(0 0 0 / 0);
 }
 
-.eraName a {
+.eraNameButton {
+  all: unset; /* drop the browser's button look */
+  cursor: pointer;
   pointer-events: auto;
+  transition: color 0.4s;
+}
+
+.eraNameButton:focus-visible {
+  outline: revert;
+}
+
+.eraNameButton:hover {
+  color: var(--red);
 }
 
 /* Photos in a row share one height and stretch to fill the width. */
@@ -236,11 +249,10 @@
 .footer {
   display: flex;
   justify-content: flex-end;
-  margin-top: 0.75rem;
 }
 
 .toggle {
-  padding: 0;
+  padding: 0.75rem 0 0;
 
   font: inherit;
   font-size: 0.9rem;
