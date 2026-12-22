@@ -17,5 +17,6 @@ export default defineConfig({
     { name: 'iPhone', use: devices['iPhone 14'] },
     { name: 'iPhone sideways', use: devices['iPhone 14 landscape'] },
     { name: 'iPad', use: devices['iPad Mini'] },
+    { name: 'desktop', use: devices['Desktop Chrome'] },
   ],
 })
