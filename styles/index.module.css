@@ -155,8 +155,25 @@
   text-shadow: 3px 3px rgb(0 0 0 / 0);
 }
 
-.eraName a {
+.eraName button {
+  padding: 0;
+
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  text-shadow: inherit;
+  text-align: left;
+  color: inherit;
+
+  background: none;
+  border: none;
+  cursor: pointer;
   pointer-events: auto;
+  transition: color 0.4s;
+}
+
+.eraName button:hover {
+  color: var(--red);
 }
 
 /* Photos in a row share one height and stretch to fill the width. */
@@ -175,6 +192,11 @@
 /* Dark gradient behind the era name. */
 .row {
   position: relative;
+  cursor: pointer;
+}
+
+.open .row {
+  cursor: auto;
 }
 
 .row::after {

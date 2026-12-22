@@ -3,7 +3,7 @@ import { useEffect } from 'react'
 
 // The page scrolls inside OverlayScrollbars' viewport (set up in
 // pages/_app.js), not the document, so page scrolling goes through here.
-function pageScroller() {
+export function pageScroller() {
   return OverlayScrollbars(document.body)?.getElements('viewport') ?? document.scrollingElement
 }
 

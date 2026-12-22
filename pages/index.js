@@ -2,12 +2,12 @@ import Head from 'next/head'
 import Image from 'next/image'
 import Link from 'next/link'
 
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 import styles from '../styles/index.module.css'
 
 import Spacer from '../components/spacer.js'
-import { scrollPageBy, useScrollbarsFollow } from '../util/scroll.js'
+import { pageScroller, scrollPageBy, useScrollbarsFollow } from '../util/scroll.js'
 import useShortLastRow from '../util/useShortLastRow.js'
 
 import headshot from '../components/gallery/headshot-home.jpg'
@@ -34,7 +34,7 @@ function Photo({ photo }) {
 
 // Opening scrolls the era to the top; closing scrolls back if its top is
 // off screen. The animation itself is CSS on the `open` class.
-function Era({ slug, name, photos }) {
+function Era({ name, photos }) {
   const [open, setOpen] = useState(false)
   const section = useRef(null)
   const frame = useRef(null)
@@ -58,10 +58,10 @@ function Era({ slug, name, photos }) {
     <section ref={section} className={`${styles.era} ${open ? styles.open : ''}`}>
       <div ref={frame} className={styles.photos}>
         <h2 className={styles.eraName}>
-          <Link href={`/portfolio#${slug}`}>{name}</Link>
+          <button type="button" aria-expanded={open} onClick={toggle}>{name}</button>
         </h2>
 
-        <div className={styles.row}>
+        <div className={styles.row} onClick={open ? undefined : toggle}>
           {preview.map((photo) => <Photo key={photo.src} photo={photo} />)}
         </div>
 
@@ -91,12 +91,32 @@ function Era({ slug, name, photos }) {
   )
 }
 
+// Scrolling down skips the wait before the intro's fades and speeds them up.
+function useSkipIntro(ref) {
+  useEffect(() => {
+    const onScroll = (event) => {
+      // OverlayScrollbars also scrolls hidden elements of its own.
+      if (event.target !== pageScroller() || event.target.scrollTop <= 0) return
+      window.removeEventListener('scroll', onScroll, true)
+      ref.current.getAnimations({ subtree: true }).forEach((animation) => {
+        animation.currentTime = Math.max(animation.currentTime, animation.effect.getTiming().delay)
+        animation.playbackRate = 3
+      })
+    }
+    // Scroll events don't bubble, so catch them on the way down.
+    window.addEventListener('scroll', onScroll, true)
+    return () => window.removeEventListener('scroll', onScroll, true)
+  }, [ref])
+}
+
 export default function Home() {
+  const page = useRef(null)
   const gallery = useRef(null)
+  useSkipIntro(page)
   useScrollbarsFollow(gallery)
 
   return (
-    <div className={styles.container}>
+    <div ref={page} className={styles.container}>
       <Head>
         <title>Ethan Liang</title>
         <meta name="description" content="Ethan Liang: BS CS @ Georgia Tech '26, building robots." />
@@ -143,7 +163,7 @@ export default function Home() {
 
       <div ref={gallery} className={styles.gallery}>
         {eras.map(({ slug, name }) => (
-          <Era key={slug} slug={slug} name={name} photos={lifePhotos[slug]} />
+          <Era key={slug} name={name} photos={lifePhotos[slug]} />
         ))}
       </div>
     </div>
