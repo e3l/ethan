@@ -14,11 +14,26 @@ const PAGES = [
     { href: '/credits', name: 'Credits' },
 ]
 
+// Safari can't fade out a closing dialog with CSS alone.
+export async function closeMenu(menu) {
+    if (!menu.open) return
+
+    const duration = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 300
+    const fade = menu.animate({ opacity: 0 }, { duration, easing: 'ease', fill: 'forwards' })
+    await fade.finished
+    menu.close()
+    fade.cancel()
+}
+
 // The full-screen menu on phones. Open it with `showModal()` on the ref.
 const Menu = forwardRef(function Menu(props, ref) {
     const { pathname, prefetch } = useRouter()
     const [preload, setPreload] = useState(false)
-    const close = () => ref.current.close()
+    const close = () => closeMenu(ref.current)
+    const onCancel = (event) => {
+        event.preventDefault()
+        close()
+    }
 
     // Once the page itself has loaded, get the photo and the other pages ready.
     useEffect(() => {
@@ -33,12 +48,12 @@ const Menu = forwardRef(function Menu(props, ref) {
         return () => window.removeEventListener('load', start)
     }, [prefetch])
 
-    // pages/_app.js closes the menu once the old page has faded out. A link to
-    // the current page doesn't change pages, so it closes the menu itself.
+    // pages/_app.js closes the menu when the page changes. A link to the
+    // current page doesn't change it, so it closes the menu itself.
     const linkTo = (href) => ({ href, onClick: pathname === href ? close : undefined })
 
     return (
-        <dialog ref={ref} tabIndex={-1} className={style.menu} aria-label="Menu">
+        <dialog ref={ref} tabIndex={-1} className={style.menu} aria-label="Menu" onCancel={onCancel}>
             <Image src={photo} alt="" fill sizes="100vw" placeholder="blur" className={style.photo}
                 loading={preload ? 'eager' : 'lazy'} fetchPriority="low" />
 

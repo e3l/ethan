@@ -15,6 +15,19 @@
   }
 }
 
+/* For anything that belongs in only one of the two layouts. */
+@media (max-width: 48rem) {
+  .wide-only {
+    display: none !important;
+  }
+}
+
+@media (width > 48rem) {
+  .phone-only {
+    display: none !important;
+  }
+}
+
 html {
   overflow-y: scroll;
   overflow-x: hidden;

@@ -48,18 +48,30 @@
     align-items: center;
 
     padding: 0 1em;
-
-    border-style: none none none solid;
-    border-width: 2px;
-    border-color: var(--borders);
 }
 
-.links :first-child {
-    border: none;
+.links div:not(:last-child) {
+    border-right: 2px solid var(--borders);
 }
 
 .menuButton {
-    display: none;
+    width: 44px;
+    height: var(--navbarheight);
+    margin-right: -9px;
+    padding: 9px;
+
+    color: inherit;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.menuButton svg {
+    display: block;
+    width: 100%;
+
+    stroke: currentColor;
+    stroke-width: 2;
 }
 
 @media (max-width: 48rem) {
@@ -69,41 +81,11 @@
         white-space: nowrap;
     }
 
-    .links {
-        margin-left: auto;
-    }
-
-    .links .wideOnly {
-        display: none;
-    }
-
-    .links div {
-        border: none;
-    }
-
     .links a {
         line-height: var(--navbarheight);
     }
 
-    .menuButton {
-        display: block;
-
-        width: 44px;
-        height: 100%;
-        margin-right: -9px;
-        padding: 9px;
-
-        color: inherit;
-        background: none;
-        border: none;
-        cursor: pointer;
-    }
-
-    .menuButton svg {
-        display: block;
-        width: 100%;
-
-        stroke: currentColor;
-        stroke-width: 2;
+    .links div:last-child {
+        padding-right: 0;
     }
 }

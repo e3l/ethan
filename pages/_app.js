@@ -2,6 +2,7 @@ import "overlayscrollbars/css/OverlayScrollbars.css";
 import '../styles/globals.css';
 
 import Footer from '../components/footer';
+import { closeMenu } from '../components/menu';
 import Navbar from '../components/navbar';
 
 import Head from 'next/head';
@@ -28,16 +29,19 @@ function MyApp({ Component, pageProps, router }) {
     show: {
       opacity: 1
     },
-    // The open menu covers the old page, so there is no fade to wait for.
+    // The open menu fades out in place of the page it covers.
     exit: () => ({
-      opacity: 0,
-      transition: { duration: menu.current.open ? 0 : 0.3 }
+      opacity: menu.current.open ? [0, 0] : 0
     })
   };
 
   useEffect(() => {
     OverlayScrollbars(document.querySelectorAll('body'), { className: "os-theme-light deviant-scrollbars", overflowBehavior: { x: "hidden" }, scrollbars: { clickScrolling: true } });
   }, []);
+
+  useEffect(() => {
+    closeMenu(menu.current);
+  }, [router.route]);
 
   usePageScrollbar();
 
@@ -55,7 +59,6 @@ function MyApp({ Component, pageProps, router }) {
           onExitComplete={() => {
             if (typeof window !== 'undefined') {
               OverlayScrollbars(document.querySelector("body")).scroll({ y: 0 });
-              menu.current.close();
             }
           }}>
           <motion.div
