@@ -38,8 +38,9 @@ function hasSelection() {
 }
 
 // Rolls the page like movie credits. Clicking the page plays or pauses.
-// Scrolling skips ahead or back without pausing. Holding the mouse or a finger
-// down, or selecting text, stops the credits only while it lasts.
+// Scrolling down skips ahead; scrolling up pauses, so you can reread. Holding
+// the mouse or a finger down, or selecting text, stops the credits only while
+// it lasts.
 //
 // `showPlay` is whether to show the play button: when paused or text is
 // selected, except at the bottom. `play()` also clears any selected text.
@@ -85,6 +86,7 @@ export default function useCrawl() {
         let lastFrame = null;
         let carry = 0;
         let wasAtEnd = false;
+        let lastY = 0;
         function step(now) {
             frameId = requestAnimationFrame(step);
             const elapsed = lastFrame === null ? 0 : Math.min(now - lastFrame, MAX_FRAME_MS);
@@ -99,7 +101,13 @@ export default function useCrawl() {
                 setAtEnd(isAtEnd);
             }
 
-            if (!playingRef.current || !presentRef.current || held()) {
+            // The credits only ever move down, so moving up means you scrolled.
+            const y = s.scroll().position.y;
+            const movedUp = y < lastY;
+            lastY = y;
+            if (movedUp && presentRef.current) setChoice(false);
+
+            if (movedUp || !playingRef.current || !presentRef.current || held()) {
                 carry = 0;
                 return;
             }
