@@ -4,7 +4,7 @@
     z-index: 99;
     
     height: var(--navbarheight);
-    width: 100vw;
+    width: 100%;
 
     display: flex;
     align-items: center;
@@ -56,4 +56,54 @@
 
 .links :first-child {
     border: none;
+}
+
+.menuButton {
+    display: none;
+}
+
+@media (max-width: 48rem) {
+    .home {
+        font-size: 1.75rem;
+        line-height: var(--navbarheight);
+        white-space: nowrap;
+    }
+
+    .links {
+        margin-left: auto;
+    }
+
+    .links .wideOnly {
+        display: none;
+    }
+
+    .links div {
+        border: none;
+    }
+
+    .links a {
+        line-height: var(--navbarheight);
+    }
+
+    .menuButton {
+        display: block;
+
+        width: 44px;
+        height: 100%;
+        margin-right: -9px;
+        padding: 9px;
+
+        color: inherit;
+        background: none;
+        border: none;
+        cursor: pointer;
+    }
+
+    .menuButton svg {
+        display: block;
+        width: 100%;
+
+        stroke: currentColor;
+        stroke-width: 2;
+    }
 }

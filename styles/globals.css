@@ -9,6 +9,12 @@
   --navbarheight: 5rem;
 }
 
+@media (max-width: 48rem) {
+  :root {
+    --navbarheight: 3.5rem;
+  }
+}
+
 html {
   overflow-y: scroll;
   overflow-x: hidden;
@@ -59,7 +65,7 @@ a:hover {
 .content {
   /* z-index: -1; */
 
-  margin-top: 5rem;
+  margin-top: var(--navbarheight);
   /* padding: 4em; */
 
   display: flex;

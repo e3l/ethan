@@ -4,6 +4,8 @@ import '../styles/globals.css';
 import Footer from '../components/footer';
 import Navbar from '../components/navbar';
 
+import Head from 'next/head';
+
 import { AnimatePresence, motion } from 'framer-motion';
 
 import { Analytics } from "@vercel/analytics/react";
@@ -37,6 +39,10 @@ function MyApp({ Component, pageProps, router }) {
 
   return (
     <div className={`parent ${bebas.variable} ${roboto.variable}`}>
+      <Head>
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+      </Head>
+
       <Navbar />
 
       <OverlayScrollbarsComponent

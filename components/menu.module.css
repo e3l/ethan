@@ -1,0 +1,101 @@
+.menu {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: 0 4.5%;
+    border: none;
+
+    flex-direction: column;
+    justify-content: space-between;
+
+    font-family: var(--font-roboto-flex), sans-serif;
+    color: var(--primary);
+    background-color: var(--back);
+
+    outline: none;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.menu[open] {
+    display: flex;
+    animation: fade-in 0.2s ease-out;
+}
+
+@keyframes fade-in {
+    from { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .menu[open] {
+        animation: none;
+    }
+}
+
+.photo {
+    z-index: -1;
+
+    object-fit: cover;
+    object-position: 45% 50%;
+
+    filter: brightness(0.6);
+}
+
+/* Sits exactly where the menu button is. */
+.close {
+    position: absolute;
+    top: 0;
+    right: 4.5%;
+
+    width: 44px;
+    height: var(--navbarheight);
+    margin-right: -9px;
+    padding: 9px;
+
+    color: inherit;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.close svg {
+    display: block;
+    width: 100%;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+}
+
+.pages {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    padding-top: calc(var(--navbarheight) + 1rem);
+
+    font-family: var(--headlines);
+    /* Shrinks so the menu fits a phone on its side. */
+    font-size: min(5.5rem, 18svh);
+    line-height: 1.05;
+}
+
+.pages a[aria-current] {
+    color: var(--red);
+}
+
+.more {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 1.75rem;
+
+    padding-bottom: 1rem;
+    font-size: 1rem;
+}
+
+.more a {
+    padding: 0.8rem 0;
+}
