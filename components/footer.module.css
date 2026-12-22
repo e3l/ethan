@@ -19,10 +19,3 @@
 .footer div {
     padding: 0.25em;
 }
-
-@media (max-width: 48rem) {
-    .email {
-        display: block;
-        margin-top: 0.75em;
-    }
-}
