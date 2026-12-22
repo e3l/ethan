@@ -55,3 +55,37 @@ export function useScrollbarsFollow(ref) {
     return () => observer.disconnect()
   }, [ref])
 }
+
+// How close to the right edge, in px, the cursor has to be to grow the scrollbar.
+// The area you can press, in globals.css, is the same width.
+const NEAR_SCROLLBAR = 24
+
+// Adds `near-scrollbar` to the body while the cursor is close to the page's
+// scrollbar, and makes the mouse wheel work on top of it.
+export function usePageScrollbar() {
+  useEffect(() => {
+    const setNear = (near) => document.body.classList.toggle('near-scrollbar', near)
+    const onMove = (event) => {
+      setNear(event.pointerType === 'mouse' && event.clientX > window.innerWidth - NEAR_SCROLLBAR)
+    }
+    const onLeave = () => setNear(false)
+    // The scrollbar sits outside the scrolling area, so the wheel does nothing
+    // on it by default.
+    const onWheel = (event) => {
+      // Ctrl + wheel zooms the page.
+      if (event.ctrlKey || !event.target.closest('body > .os-scrollbar')) return
+      pageScroller().scrollTop += event.deltaY
+    }
+
+    const root = document.documentElement
+    window.addEventListener('pointermove', onMove)
+    window.addEventListener('wheel', onWheel, { passive: true })
+    root.addEventListener('pointerleave', onLeave)
+    return () => {
+      window.removeEventListener('pointermove', onMove)
+      window.removeEventListener('wheel', onWheel)
+      root.removeEventListener('pointerleave', onLeave)
+      setNear(false)
+    }
+  }, [])
+}
