@@ -103,8 +103,8 @@
   padding: 2rem 0;
   border-bottom: 1px solid var(--borders);
 
-  /* Clears the fixed navbar when scrolled to. */
-  scroll-margin-top: calc(var(--navbarheight) + 1rem);
+  /* Lands just under the fixed navbar when scrolled to. */
+  scroll-margin-top: var(--navbarheight);
 }
 
 /* The footer already has a top border. */
@@ -157,18 +157,18 @@
   text-shadow: 3px 3px rgb(0 0 0 / 0);
 }
 
-.eraName button {
+.eraNameButton {
   all: unset; /* drop the browser's button look */
   cursor: pointer;
   pointer-events: auto;
   transition: color 0.4s;
 }
 
-.eraName button:focus-visible {
+.eraNameButton:focus-visible {
   outline: revert;
 }
 
-.eraName button:hover {
+.eraNameButton:hover {
   color: var(--red);
 }
 

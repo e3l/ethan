@@ -7,8 +7,8 @@ function pageScroller() {
   return OverlayScrollbars(document.body)?.getElements('viewport') ?? document.scrollingElement
 }
 
-// Calls `callback` with the scroll position whenever the page scrolls. Returns
-// a function that stops it.
+// Runs `callback` with the scroll position every time the page scrolls. To stop
+// listening, call the function this returns.
 export function onPageScroll(callback) {
   const onScroll = ({ target }) => {
     // OverlayScrollbars also scrolls hidden elements of its own.

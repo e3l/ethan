@@ -63,7 +63,7 @@ function Era({ name, photos }) {
     <section ref={section} className={`${styles.era} ${open ? styles.open : ''}`}>
       <div ref={frame} className={styles.photos} onClick={onClick}>
         <h2 className={styles.eraName}>
-          <button type="button" aria-expanded={open}>{name}</button>
+          <button type="button" className={styles.eraNameButton} aria-expanded={open}>{name}</button>
         </h2>
 
         <div className={styles.row}>
@@ -95,15 +95,15 @@ function Era({ name, photos }) {
 // The first scroll down speeds through the motto and gallery fades.
 function useSkipIntro() {
   useEffect(() => {
-    const stop = onPageScroll((top) => {
+    const stopListening = onPageScroll((top) => {
       if (top <= 0) return
-      stop()
+      stopListening()
       document.getAnimations()
         // Not CSS transitions, which open the sections.
         .filter((animation) => animation instanceof CSSAnimation)
         .forEach((animation) => { animation.playbackRate = 8 })
     })
-    return stop
+    return stopListening
   }, [])
 }
 
