@@ -3,8 +3,20 @@ import { useEffect } from 'react'
 
 // The page scrolls inside OverlayScrollbars' viewport (set up in
 // pages/_app.js), not the document, so page scrolling goes through here.
-export function pageScroller() {
+function pageScroller() {
   return OverlayScrollbars(document.body)?.getElements('viewport') ?? document.scrollingElement
+}
+
+// Calls `callback` with the scroll position whenever the page scrolls. Returns
+// a function that stops it.
+export function onPageScroll(callback) {
+  const onScroll = ({ target }) => {
+    // OverlayScrollbars also scrolls hidden elements of its own.
+    if (target === pageScroller()) callback(target.scrollTop)
+  }
+  // Scroll events don't bubble, so `true` is needed to hear them from window.
+  window.addEventListener('scroll', onScroll, true)
+  return () => window.removeEventListener('scroll', onScroll, true)
 }
 
 const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)

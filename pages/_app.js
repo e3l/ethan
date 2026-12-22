@@ -41,7 +41,8 @@ function MyApp({ Component, pageProps, router }) {
 
       <OverlayScrollbarsComponent
         options={{ overflowBehavior: { x: "hidden" } }}>
-        <AnimatePresence exitBeforeEnter
+        {/* initial={false}: fade between pages, but not on first load. */}
+        <AnimatePresence exitBeforeEnter initial={false}
           onExitComplete={() => {
             if (typeof window !== 'undefined') {
               OverlayScrollbars(document.querySelector("body")).scroll({ y: 0 });

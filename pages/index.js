@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from 'react'
 import styles from '../styles/index.module.css'
 
 import Spacer from '../components/spacer.js'
-import { pageScroller, scrollPageBy, useScrollbarsFollow } from '../util/scroll.js'
+import { onPageScroll, scrollPageBy, useScrollbarsFollow } from '../util/scroll.js'
 import useShortLastRow from '../util/useShortLastRow.js'
 
 import headshot from '../components/gallery/headshot-home.jpg'
@@ -91,32 +91,23 @@ function Era({ name, photos }) {
   )
 }
 
-// Scrolling down skips the wait before the intro's fades and speeds them up.
-function useSkipIntro(ref) {
-  useEffect(() => {
-    const onScroll = (event) => {
-      // OverlayScrollbars also scrolls hidden elements of its own.
-      if (event.target !== pageScroller() || event.target.scrollTop <= 0) return
-      window.removeEventListener('scroll', onScroll, true)
-      ref.current.getAnimations({ subtree: true }).forEach((animation) => {
-        animation.currentTime = Math.max(animation.currentTime, animation.effect.getTiming().delay)
-        animation.playbackRate = 3
-      })
-    }
-    // Scroll events don't bubble, so catch them on the way down.
-    window.addEventListener('scroll', onScroll, true)
-    return () => window.removeEventListener('scroll', onScroll, true)
-  }, [ref])
+// Scrolling down speeds through the motto and gallery fades.
+function useSkipIntro() {
+  useEffect(() => onPageScroll((top) => {
+    if (top === 0) return
+    document.getAnimations()
+      .filter((animation) => animation instanceof CSSAnimation)
+      .forEach((animation) => { animation.playbackRate = 8 })
+  }), [])
 }
 
 export default function Home() {
-  const page = useRef(null)
   const gallery = useRef(null)
-  useSkipIntro(page)
+  useSkipIntro()
   useScrollbarsFollow(gallery)
 
   return (
-    <div ref={page} className={styles.container}>
+    <div className={styles.container}>
       <Head>
         <title>Ethan Liang</title>
         <meta name="description" content="Ethan Liang: BS CS @ Georgia Tech '26, building robots." />
