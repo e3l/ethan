@@ -27,13 +27,15 @@ export default function Palette() {
                     </div>
                 ))}
             </div>
-            <p>
-                <span style={{ fontFamily: 'var(--font-bebas-neue)' }}>Bebas Neue</span>, <span style={{ fontFamily: 'var(--font-roboto-flex)' }}>Roboto Flex</span>,
-                and <span style={{ fontFamily: 'var(--font-open-sans)' }}>Open Sans</span> hosted by Google Fonts.
-            </p>
-            <p>
-                Featuring framer-motion, Overlay Scrollbars, and a lot of IntersectionObserver :&apos;)
-            </p>
+            <div className={style.credits}>
+                <p>
+                    <span style={{ fontFamily: 'var(--font-bebas-neue)' }}>Bebas Neue</span>, <span style={{ fontFamily: 'var(--font-roboto-flex)' }}>Roboto Flex</span>,
+                    and <span style={{ fontFamily: 'var(--font-open-sans)' }}>Open Sans</span> hosted by Google Fonts.
+                </p>
+                <p>
+                    Featuring framer-motion, Overlay Scrollbars, and a lot of IntersectionObserver :&apos;)
+                </p>
+            </div>
         </div>
     )
 }

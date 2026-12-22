@@ -15,7 +15,7 @@
     margin: 0;
 }
 
-/* Everything after the intro line is split off by a thin line. */
+/* Thin lines separate the intro, the swatches and the credits. */
 .container > * {
     padding: 1.5rem 0;
 }
@@ -27,6 +27,12 @@
 .lead {
     font-size: 1.2rem;
     text-wrap: balance;
+}
+
+.credits {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
 }
 
 .palette {
