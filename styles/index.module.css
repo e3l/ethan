@@ -121,12 +121,14 @@
   position: relative;
   min-width: 0;
 
+  cursor: pointer;
   transition: padding-top var(--ease);
 }
 
 /* Photos slide down to clear the name. */
 .open .photos {
   padding-top: calc(var(--title) + 0.75rem);
+  cursor: auto;
 }
 
 .eraName {
@@ -186,11 +188,6 @@
 /* Dark gradient behind the era name. */
 .row {
   position: relative;
-  cursor: pointer;
-}
-
-.open .row {
-  cursor: auto;
 }
 
 .row::after {
@@ -254,11 +251,8 @@
   justify-content: flex-end;
 }
 
-/* While closed, the button fills the strip under the photos. */
 .toggle {
-  flex-grow: 1;
-  padding: 0.75rem 0 0 1rem;
-  text-align: right;
+  padding: 0.75rem 0 0;
 
   font: inherit;
   font-size: 0.9rem;
@@ -268,10 +262,6 @@
   border: none;
   cursor: pointer;
   transition: color 0.4s;
-}
-
-.open .toggle {
-  flex-grow: 0;
 }
 
 .toggle:hover {

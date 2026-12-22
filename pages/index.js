@@ -54,14 +54,19 @@ function Era({ name, photos }) {
     setOpen((was) => !was)
   }
 
+  // A click anywhere opens the era, but only its buttons close it.
+  const onClick = (event) => {
+    if (!open || event.target.closest('button')) toggle()
+  }
+
   return (
     <section ref={section} className={`${styles.era} ${open ? styles.open : ''}`}>
-      <div ref={frame} className={styles.photos}>
+      <div ref={frame} className={styles.photos} onClick={onClick}>
         <h2 className={styles.eraName}>
-          <button type="button" aria-expanded={open} onClick={toggle}>{name}</button>
+          <button type="button" aria-expanded={open}>{name}</button>
         </h2>
 
-        <div className={styles.row} onClick={open ? undefined : toggle}>
+        <div className={styles.row}>
           {preview.map((photo) => <Photo key={photo.src} photo={photo} />)}
         </div>
 
@@ -77,11 +82,7 @@ function Era({ name, photos }) {
 
         {rest.length > 0 && (
           <div className={styles.footer}>
-            <button
-              type="button"
-              className={styles.toggle}
-              aria-expanded={open}
-              onClick={toggle}>
+            <button type="button" className={styles.toggle} aria-expanded={open}>
               {open ? 'show less ↑' : `all ${photos.length} photos ↓`}
             </button>
           </div>
