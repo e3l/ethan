@@ -20,8 +20,8 @@ const eras = experiences.filter(({ slug }) => lifePhotos[slug])
 const PREVIEW = 4
 
 function Photo({ image, alt }) {
-  // We put the tooltip (title) on the div because screen readers might read the
-  // same text twice if it was on the image.
+  // Use title on the div rather than the image so that screen readers don't
+  // repeat the title and alt text.
   return (
     <div className={styles.photo} style={{ '--ratio': image.width / image.height }} title={alt}>
       <Image
