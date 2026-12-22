@@ -8,6 +8,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
+    "test": "playwright test",
     "photos": "node scripts/photos.mjs"
   },
   "engines": {
@@ -24,6 +25,7 @@
     "react-dom": "18.2.0"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.2.12",
     "sharp": "^0.35.5"
