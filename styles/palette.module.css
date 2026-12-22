@@ -7,21 +7,13 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
+    gap: 2rem;
 
     line-height: 1.6;
 }
 
 .container p {
     margin: 0;
-}
-
-/* Thin lines separate the intro, the swatches and the credits. */
-.container > * {
-    padding: 1.5rem 0;
-}
-
-.container > * + * {
-    border-top: 1px solid var(--borders);
 }
 
 .lead {
