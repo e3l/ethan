@@ -76,14 +76,23 @@ a:hover {
 }
 
 /* The page's scrollbar grows when the cursor gets close, and stays that way
-   while you drag it. */
+   while you drag it. It waits half a second before shrinking. */
 .deviant-scrollbars > .os-scrollbar-vertical {
-  transition: width 0.15s, opacity 0.3s, visibility 0.3s;
+  transition: width 0.15s 0.5s, opacity 0.3s, visibility 0.3s;
 }
 
 .deviant-scrollbars.near-scrollbar > .os-scrollbar-vertical,
 .deviant-scrollbars > .os-scrollbar-vertical:has(.active) {
   width: 14px !important;
+  transition-delay: 0s;
+}
+
+/* Invisible, so you can press anywhere within 24px of the edge. */
+.deviant-scrollbars.near-scrollbar > .os-scrollbar-vertical .os-scrollbar-track::before,
+.deviant-scrollbars.near-scrollbar > .os-scrollbar-vertical .os-scrollbar-handle::before {
+  content: '';
+  position: absolute;
+  inset: 0 -2px 0 -12px;
 }
 
 .os-scrollbar-horizontal {

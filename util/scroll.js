@@ -60,20 +60,30 @@ export function useScrollbarsFollow(ref) {
 const NEAR_SCROLLBAR = 24
 
 // Adds `near-scrollbar` to the body while the cursor is close to the page's
-// scrollbar. A wider hover area in CSS would block the mouse wheel there.
-export function useScrollbarProximity() {
+// scrollbar, and makes the mouse wheel work on top of it.
+export function usePageScrollbar() {
   useEffect(() => {
     const setNear = (near) => document.body.classList.toggle('near-scrollbar', near)
     const onMove = (event) => {
       setNear(event.pointerType === 'mouse' && event.clientX > window.innerWidth - NEAR_SCROLLBAR)
     }
     const onLeave = () => setNear(false)
+    const onWheel = (event) => {
+      // Ctrl + wheel zooms the page.
+      if (event.ctrlKey || !event.target.closest('body > .os-scrollbar')) return
+      const scroller = pageScroller()
+      // Some browsers report the distance in lines instead of pixels.
+      const unit = event.deltaMode === WheelEvent.DOM_DELTA_LINE ? 40 : 1
+      scroller.scrollTop += event.deltaY * unit
+    }
 
     const root = document.documentElement
     window.addEventListener('pointermove', onMove)
+    window.addEventListener('wheel', onWheel, { passive: true })
     root.addEventListener('pointerleave', onLeave)
     return () => {
       window.removeEventListener('pointermove', onMove)
+      window.removeEventListener('wheel', onWheel)
       root.removeEventListener('pointerleave', onLeave)
       setNear(false)
     }
