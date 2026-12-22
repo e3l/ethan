@@ -2,7 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useRouter } from 'next/router'
 
-import { forwardRef } from 'react'
+import { forwardRef, useEffect, useState } from 'react'
 
 import photo from './gallery/rapyuta/h.jpg'
 
@@ -16,8 +16,22 @@ const PAGES = [
 
 // The full-screen menu on phones. Open it with `showModal()` on the ref.
 const Menu = forwardRef(function Menu(props, ref) {
-    const { pathname } = useRouter()
+    const { pathname, prefetch } = useRouter()
+    const [preload, setPreload] = useState(false)
     const close = () => ref.current.close()
+
+    // Once the page itself has loaded, get the photo and the other pages ready.
+    useEffect(() => {
+        if (!matchMedia('(max-width: 48rem)').matches) return
+
+        const start = () => {
+            setPreload(true)
+            PAGES.forEach(({ href }) => prefetch(href))
+        }
+        if (document.readyState === 'complete') start()
+        else window.addEventListener('load', start, { once: true })
+        return () => window.removeEventListener('load', start)
+    }, [prefetch])
 
     // pages/_app.js closes the menu once the old page has faded out. A link to
     // the current page doesn't change pages, so it closes the menu itself.
@@ -25,7 +39,8 @@ const Menu = forwardRef(function Menu(props, ref) {
 
     return (
         <dialog ref={ref} tabIndex={-1} className={style.menu} aria-label="Menu">
-            <Image src={photo} alt="" fill sizes="100vw" placeholder="blur" className={style.photo} />
+            <Image src={photo} alt="" fill sizes="100vw" placeholder="blur" className={style.photo}
+                loading={preload ? 'eager' : 'lazy'} fetchPriority="low" />
 
             <button type="button" className={style.close} aria-label="Close menu" onClick={close}>
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg>
