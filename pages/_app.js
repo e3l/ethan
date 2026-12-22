@@ -30,7 +30,6 @@ const container = {
 function MyApp({ Component, pageProps, router }) {
   useEffect(() => {
     OverlayScrollbars(document.querySelectorAll('body'), { className: "os-theme-light deviant-scrollbars", overflowBehavior: { x: "hidden" } });
-    OverlayScrollbars(document.querySelectorAll('#scrollz'), { className: "os-theme-light deviant-scrollbars" });
   }, []);
 
   return (
@@ -51,10 +50,7 @@ function MyApp({ Component, pageProps, router }) {
             initial="hidden"
             animate="show"
             exit="exit"
-            transition={{
-              type: 'linear',
-              duration: 0.5
-            }}>
+            transition={{ duration: 0.3 }}>
             <main
               className="content">
               <Component {...pageProps} key={router.route} />
