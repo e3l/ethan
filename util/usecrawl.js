@@ -5,7 +5,7 @@ import { useIsPresent } from 'framer-motion';
 const PIXELS_PER_SECOND = 150;
 
 // These handle their own clicks, so clicking them doesn't play or pause.
-const OWN_CLICKS = 'a, button, input, textarea, select, label, .os-scrollbar';
+const OWN_CLICKS = 'a, button, input, textarea, select, label, dialog, .os-scrollbar';
 
 // Hidden tabs get no animation frames. Capping the gap between frames stops the
 // credits from jumping ahead when you come back.
