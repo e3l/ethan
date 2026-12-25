@@ -2,7 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useRouter } from 'next/router'
 
-import { forwardRef, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 
 import photo from './gallery/rapyuta/h.jpg'
 
@@ -14,7 +14,7 @@ const PAGES = [
     { href: '/credits', name: 'Credits' },
 ]
 
-// Safari can't fade out a closing dialog with CSS alone.
+// A dialog disappears as soon as it closes, so fade it out first.
 export async function closeMenu(menu) {
     if (!menu.open) return
 
@@ -25,11 +25,11 @@ export async function closeMenu(menu) {
     fade.cancel()
 }
 
-// The full-screen menu on phones. Open it with `showModal()` on the ref.
-const Menu = forwardRef(function Menu(props, ref) {
+// The full-screen menu on phones. `menu` is a ref to its dialog.
+export default function Menu({ menu }) {
     const { pathname, prefetch } = useRouter()
     const [preload, setPreload] = useState(false)
-    const close = () => closeMenu(ref.current)
+    const close = () => closeMenu(menu.current)
     const onCancel = (event) => {
         event.preventDefault()
         close()
@@ -50,10 +50,12 @@ const Menu = forwardRef(function Menu(props, ref) {
 
     // pages/_app.js closes the menu when the page changes. A link to the
     // current page doesn't change it, so it closes the menu itself.
-    const linkTo = (href) => ({ href, onClick: pathname === href ? close : undefined })
+    const onLinkClick = (event) => {
+        if (event.currentTarget.pathname === pathname) close()
+    }
 
     return (
-        <dialog ref={ref} tabIndex={-1} className={style.menu} aria-label="Menu" onCancel={onCancel}>
+        <dialog ref={menu} tabIndex={-1} className={style.menu} aria-label="Menu" onCancel={onCancel}>
             <Image src={photo} alt="" fill sizes="100vw" placeholder="blur" className={style.photo}
                 loading={preload ? 'eager' : 'lazy'} fetchPriority="low" />
 
@@ -63,7 +65,7 @@ const Menu = forwardRef(function Menu(props, ref) {
 
             <nav className={style.pages}>
                 {PAGES.map(({ href, name }) => (
-                    <Link key={href} {...linkTo(href)}
+                    <Link key={href} href={href} onClick={onLinkClick}
                         aria-current={pathname === href ? 'page' : undefined}>
                         {name}
                     </Link>
@@ -71,12 +73,10 @@ const Menu = forwardRef(function Menu(props, ref) {
             </nav>
 
             <div className={style.more}>
-                <Link {...linkTo('/palette')}>about this site</Link>
+                <Link href="/palette" onClick={onLinkClick}>about this site</Link>
                 <a href="https://github.com/e3l" target="_blank" rel="noopener noreferrer">github ↗</a>
                 <a href="https://www.linkedin.com/in/e3l/" target="_blank" rel="noopener noreferrer">linkedin ↗</a>
             </div>
         </dialog>
     )
-})
-
-export default Menu
+}
