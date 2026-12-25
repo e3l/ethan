@@ -21,7 +21,8 @@ export default function Navbar({ menu }) {
                 <Link href='/' className={style.home}>ETHAN LIANG</Link>
                 <div className={style.links}>
                     <div className="wide-only"><Link href='/'>[under construction]</Link></div>
-                    {/* Phones have room for one link, so it's never the current page. */}
+                    {/* Phones have room for one link, so it's never the current page.
+                        The name already links home. */}
                     <div className={onPortfolio ? 'wide-only' : undefined}><Link href='/portfolio'>Portfolio</Link></div>
                     {onPortfolio && <div className="phone-only"><Link href='/credits'>Credits</Link></div>}
                     <div>
