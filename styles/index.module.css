@@ -159,6 +159,7 @@
 
 .eraNameButton {
   all: unset; /* drop the browser's button look */
+  position: relative;
   cursor: pointer;
   pointer-events: auto;
   transition: color 0.4s;
@@ -168,8 +169,14 @@
   outline: revert;
 }
 
-.eraNameButton:hover {
+.eraNameButton:active {
   color: var(--red);
+}
+
+@media (hover: hover) {
+  .eraNameButton:hover {
+    color: var(--red);
+  }
 }
 
 /* Photos in a row share one height and stretch to fill the width. */
@@ -264,8 +271,14 @@
   transition: color 0.4s;
 }
 
-.toggle:hover {
+.toggle:active {
   color: var(--red);
+}
+
+@media (hover: hover) {
+  .toggle:hover {
+    color: var(--red);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -67,8 +67,36 @@ a {
   transition:.4s;
 }
 
-a:hover {
+a:active {
   color: var(--red);
+}
+
+/* Only with a mouse. Touch screens keep :hover on after a tap, until you tap
+   something else. */
+@media (hover: hover) {
+  a:hover {
+    color: var(--red);
+  }
+}
+
+/* Makes every link and button at least 44px tall to tap, without moving
+   anything. */
+@media (pointer: coarse) {
+  a,
+  button {
+    position: relative;
+  }
+
+  a::after,
+  button::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: max(100%, 44px);
+    transform: translateY(-50%);
+  }
 }
 
 * {

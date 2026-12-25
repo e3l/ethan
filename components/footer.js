@@ -14,8 +14,9 @@ export default function Footer() {
                     </Link>
                     <Spacer />
                     <a href='https://open.spotify.com/user/n0tjyxgsgs?si=d3217a5cd07842f1' target="_blank" rel="noopener noreferrer">my spotify</a>
-                    <Spacer />
-                    <span>e3liang [at] stanford [dot] edu</span>
+                    <span className="wide-only"><Spacer /></span>
+                    <br className="phone-only" />
+                    e3liang [at] stanford [dot] edu
                 </div>
                 <div>c 2026</div>
             </div>

@@ -20,6 +20,9 @@
     padding: 0.25em;
 }
 
-.spacer {
-    margin: 1em;
+/* Keeps the links' tap areas off the email below them. */
+@media (max-width: 48rem) {
+    .footer {
+        line-height: 2;
+    }
 }
