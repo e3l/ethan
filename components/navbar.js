@@ -37,7 +37,7 @@ export default function Navbar({ menu }) {
                     </div>
                 </div>
             </div>
-            <Menu ref={menu} />
+            <Menu menu={menu} />
         </div>
     )
 }
